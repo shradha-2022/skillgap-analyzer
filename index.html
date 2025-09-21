@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>SkillBridge AI — Prototype</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;max-width:800px;margin:30px auto;padding:10px;}
+    input,select,button,textarea{font-size:14px;padding:8px;margin:6px 0;width:100%;box-sizing:border-box;}
+    .result{border:1px solid #ddd;padding:10px;margin-top:10px;border-radius:6px;}
+    .chip{display:inline-block;padding:6px 10px;background:#f0f0f0;margin:4px;border-radius:16px;}
+  </style>
+</head>
+<body>
+  <h2>SkillBridge AI — Prototype (Static)</h2>
+  <p>Enter up to 6 skills and choose a target role. The prototype shows a simple gap analysis (static rules).</p>
+  <label>Skills (comma separated):</label>
+  <input id="skills" placeholder="e.g. Python, SQL, HTML, Data Analysis">
+  <label>Target Role:</label>
+  <select id="role">
+    <option value="data_analyst">Data Analyst</option>
+    <option value="front_end">Front-end Developer</option>
+    <option value="ml_engineer">Machine Learning Engineer</option>
+  </select>
+  <button onclick="analyze()">Analyze Skill Gap</button>
+  <div id="out"></div>
+
+<script>
+const roleRequirements = {
+  "data_analyst": ["SQL","Excel","Python","Data Visualization","Statistics"],
+  "front_end": ["HTML","CSS","JavaScript","React","Responsive Design"],
+  "ml_engineer": ["Python","Linear Algebra","ML Algorithms","Statistics","TensorFlow"]
+};
+
+function analyze(){
+  const skills = document.getElementById('skills').value.split(',').map(s=>s.trim()).filter(Boolean);
+  const role = document.getElementById('role').value;
+  const reqs = roleRequirements[role] || [];
+  const have = [];
+  const miss = [];
+  reqs.forEach(r=>{
+    const found = skills.some(s=>s.toLowerCase()===r.toLowerCase());
+    if(found) have.push(r); else miss.push(r);
+  });
+  const out = document.getElementById('out');
+  out.innerHTML = '<div class="result"><strong>Matched skills:</strong><br>' + (have.length? have.map(x=>'<span class="chip">'+x+'</span>').join(' ') : 'None') +
+                  '<br><br><strong>Missing skills (priority):</strong><br>' + (miss.length? miss.map(x=>'<span class="chip">'+x+'</span>').join(' ') : 'None') +
+                  '<br><br><strong>Suggested quick resources:</strong><ul>' + (miss.length? miss.map(x=>'<li>Search: "'+x+' basics" on YouTube / Coursera (free intro)</li>').join('') : '<li>Keep building projects!</li>') + '</ul></div>';
+}
+</script>
+</body>
+</html>
