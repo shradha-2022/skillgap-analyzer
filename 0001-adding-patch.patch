@@ -1,0 +1,27 @@
+From 370a0695c076ea168e272962006d5e08bef9992e Mon Sep 17 00:00:00 2001
+From: coder <shradhacodesworks@gmail.com>
+Date: Wed, 16 Jul 2025 20:36:52 +0530
+Subject: [PATCH] adding patch
+
+---
+ login.html | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/login.html b/login.html
+index 5900ea3..69b86dd 100644
+--- a/login.html
++++ b/login.html
+@@ -7,7 +7,9 @@
+     </br>
+     <h1> Student Name: </h1> 
+      </br>
+-    <h1> Address: </h1> 
++    <h1> permanent Address: </h1> 
++    <h1>street no:</h1>
++    <h1>city:</h1>
+     <h1> Phone No.: </h1>
+ </body>   
+ </html>
+-- 
+2.47.1.windows.2
+
